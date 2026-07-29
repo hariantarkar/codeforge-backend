@@ -33,10 +33,6 @@ public class AuthService {
 
 	public String register(RegisterRequest request) {
 
-		if (userRepository.existsByUsername(request.getUsername())) {
-			throw new RuntimeException("Username already taken");
-		}
-
 		if (userRepository.existsByEmail(request.getEmail())) {
 			throw new RuntimeException("Email already registered");
 		}
@@ -54,20 +50,20 @@ public class AuthService {
 
 	public AuthResponse login(LoginRequest request) {
 
-		User user = userRepository.findByUsername(request.getUsername())
+		User user = userRepository.findByEmail(request.getEmail())
 				.orElseThrow(() -> new RuntimeException("User not found"));
 
 		try {
 			authenticationManager.authenticate(
 					new UsernamePasswordAuthenticationToken(
-							request.getUsername(),
+							request.getEmail(),
 							request.getPassword()));
 
 		} catch (BadCredentialsException e) {
-			throw new RuntimeException("Invalid username or password");
+			throw new RuntimeException("Invalid email or password");
 		}
 
-		String token = jwtUtil.generateToken(user.getUsername(), user.getRole().name());
+		String token = jwtUtil.generateToken(user.getEmail(), user.getRole().name());
 
 		return new AuthResponse(
 				"Login successful",

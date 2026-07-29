@@ -27,10 +27,10 @@ public class User {
 
 	@NotBlank(message = "Username is required")
 	@Pattern(
-			regexp = "^[A-Za-z0-9_]{4,20}$",
-			message = "Username must be 4-20 characters, letters/numbers/underscore only"
+			regexp = "^[A-Za-z0-9_ ]{3,30}$",
+			message = "Username must be 3-30 characters, letters/numbers/underscore/space only"
 	)
-	@Column(name = "username", unique = true, nullable = false)
+	@Column(name = "username", nullable = false)
 	private String username;
 
 	@NotBlank(message = "Email is required")
