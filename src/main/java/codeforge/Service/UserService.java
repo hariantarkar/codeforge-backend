@@ -21,9 +21,9 @@ public class UserService {
 	@Autowired
 	private ProjectRepository projectRepository;
 
-	private User getCurrentUser(String username) {
-		return userRepository.findByUsername(username)
-				.orElseThrow(() -> new ResourceNotFoundException("User not found: " + username));
+	private User getCurrentUser(String email) {
+		return userRepository.findByEmail(email)
+				.orElseThrow(() -> new ResourceNotFoundException("User not found: " + email));
 	}
 
 	public UserProfileResponse getProfile(String username) {

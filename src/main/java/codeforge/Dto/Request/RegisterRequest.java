@@ -6,6 +6,8 @@ import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public class RegisterRequest {
+	
+	
 	@NotBlank(message = "Username is required")
 	@Pattern(
 			regexp = "^[A-Za-z0-9_ ]{3,30}$",

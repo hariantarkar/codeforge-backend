@@ -29,9 +29,9 @@ public class ProjectService {
 	private UserRepository userRepository;
 
 	// Resolves the logged-in username (set by JwtAuthFilter) to the actual User entity
-	private User getCurrentUser(String username) {
-		return userRepository.findByUsername(username)
-				.orElseThrow(() -> new ResourceNotFoundException("User not found: " + username));
+	private User getCurrentUser(String email) {
+		return userRepository.findByEmail(email)
+				.orElseThrow(() -> new ResourceNotFoundException("User not found: " + email));
 	}
 
 	private ProjectResponse toResponse(Project project) {
